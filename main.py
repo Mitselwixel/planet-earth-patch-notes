@@ -27,7 +27,10 @@ def self_check(entry: str) -> None:
 
 def main() -> int:
     self_check(ENTRY)
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    # Guard: an empty MAKEFUN_OUTPUT_DIR (e.g. exported but unset in a
+    # shell) must fall back to the default instead of failing on a
+    # relative/empty path.
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     data = ENTRY.encode("utf-8")
